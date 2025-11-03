@@ -1,0 +1,76 @@
+{% extends 'core/base.html' %}
+
+{% block title %}My Account{% endblock %}
+
+    {% block content %}
+
+        <div class="max-w-6xl mx-auto p-6">
+
+            <div>
+                <h1 class="mb-12 text-3xl">My Account</h1>
+            </div>
+
+            <div class="mb-6 space-y-3">
+                <strong>Name: </strong>{{ request.user.get_full_name }}<br>
+                <strong>Userame: </strong>{{ request.user.username }}<br>
+                <strong>Email: </strong>{{ request.user.email }}<br><br>
+
+                <a href="{% url 'edit_myaccount' %}" class="text-sm text-purple-500 hover:font-bold">Edit My Account</a>
+            </div>
+
+            <hr>
+
+            <h2 class="my-6 text-xl">My Orders</h2>
+
+
+            {% for order in request.user.orders.all %}
+
+                <div class="mb-6 w-full p-6 flex flex-wrap bg-gray-100 rounded-xl">
+                    
+                    <div class="mb-6 flex justify-between">
+                        <a href="#">Order id: {{ order.id }}</a>
+                    </div>
+
+                    <div class="w-full mb-6">
+
+                        {% for item in order.items.all %}
+
+                            <div class="product mb-6 pr-6 flex">
+                                <a href="" class="w-1/4">
+                                    <img src="{{ item.product.get_thumbnail }}" class="hover:shadow-lg rounded-xl">
+                                </a>
+
+                                <div class="w-3/4 pl-6">
+                                    <div class="flex justify-between">
+                                        <a href="" class="text-base">{{ item.product.name }}</a>
+
+                                        <p class="text-base text-gray-400 mb-6 pt-1">$9.99</p>
+                                    </div>
+
+                                    <hr>
+
+                                    <div class="mt-6 text-base">
+                                        Quantity: {{ item.quantity }}
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+                        
+                    </div>
+
+                    <hr>
+                    
+                    <div>
+                        <p class="text-base">{{ order.created_at }}</p>
+
+                        <p class="text-base">Total: $199</p>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+    {% endblock %}

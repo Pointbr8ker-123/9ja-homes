@@ -1,0 +1,50 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Edit Account{% endblock %}
+
+    {% block content %}
+
+        <div class="max-w-6xl mx-auto flex flex-col justify-start">
+
+            <div>
+                <h1 class="text-3xl text-start mt-6 mb-6">Edit My Account</h1>
+            </div>
+
+            <div class="flex justify-start">
+
+                <form method="post" action="." class="space-y-3">
+
+                    {% csrf_token %}
+
+                        <div class="flex space-x-6 mb-6">
+
+                            <div class="w-1/2">
+                                <label class="inline-block">First Name:</label>
+                                <input type="text" name="first_name" value="{{ request.user.first_name }}" class="w-full py-2 rounded-xl px-6 bg-gray-100 border-none">
+                            </div>
+                        
+                            <div class="w-1/2">
+                                <label class="inline-block">Last Name:</label>
+                                <input type="text" name="last_name" value="{{ request.user.last_name }}" class="w-full py-2 rounded-xl px-6 bg-gray-100 border-none">
+                            </div>
+
+                        </div>
+
+                        <div class="w-full pb-4">
+                            <label class="inline-block">Username:</label>
+                            <input type="text" name="username" value="{{ request.user.username }}" class="w-full py-2 rounded-xl px-6 bg-gray-100 border-none">
+                        </div>
+
+                        <div class="w-full pb-6">
+                            <label class="inline-block">Email:</label>
+                            <input type="email" name="email" value="{{ request.user.email }}" class="w-full py-2 rounded-xl px-6 bg-gray-100 border-none">
+                        </div>
+
+                        <div class="pb-6">
+                            <button class=" uppercase py-3 px-8 rounded-xl text-white bg-purple-500 font-bold hover:bg-gray-300">Edit</button>
+                        </div>
+                </form>
+            </div>
+        </div>
+
+    {% endblock %}

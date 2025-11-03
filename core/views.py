@@ -1,0 +1,79 @@
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render, redirect
+from product.models import Product, Category
+from django.db.models import Q
+from django.conf import settings
+from .forms import SignUpForm
+from django.contrib.auth import login
+from django.contrib import messages
+
+
+
+def frontpage(request):
+    products = Product.objects.all()[0:8]
+    context = {
+        'products': products,
+        'MEDIA_URL': settings.MEDIA_URL,
+    }
+    return render(request, 'core/frontpage.html', context)
+
+
+def signup(request):
+    if request.method == 'POST':
+        form = SignUpForm(request.POST)
+
+        if form.is_valid():
+            user = form.save()
+
+            login(request, user)
+            
+            messages.success(request, 'Account created! Please log in to continue.')
+            return redirect('login')
+        
+    else:
+        form = SignUpForm()
+
+    return render(request, 'core/signup.html', {'form': form})
+
+def your_view_function(request):
+    show_welcome = request.session.pop('just_logged_in', False)
+    return render(request, 'core/base.html', {'show_welcome': show_welcome})
+
+@login_required
+def myaccount(request):
+    return render(request, 'core/myaccount.html')
+
+@login_required
+def edit_myaccount(request):
+    if request.method == 'POST':
+        user = request.user
+        user.first_name = request.POST.get('first_name')
+        user.last_name = request.POST.get('last_name')
+        user.username = request.POST.get('username')
+        user.email = request.POST.get('email')
+        user.save()
+
+        return redirect('myaccount')
+    return render(request, 'core/edit_myaccount.html')
+
+def shop(request):
+    categories= Category.objects.all()
+    products = Product.objects.all()
+
+    active_category = request.GET.get('category', '')
+
+    if active_category:
+        products = products.filter(category__slug=active_category)
+
+    query = request.GET.get('query', '')
+
+    if query:
+        products = products.filter(Q(name__icontains=query) | Q(description__icontains=query))
+
+    context = {
+        'products': products,
+        'categories': categories,
+        'active_category': active_category
+    }
+    return render(request, 'core/shop.html', context)
+

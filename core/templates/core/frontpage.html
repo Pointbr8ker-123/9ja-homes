@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+    <header class="px-6 p-10 h-96 bg-purple-500 flex flex-col justify-between items-center bg-cover" style="background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('{{ MEDIA_URL }}uploads/header-bg.jpg');">
+        <div class="flex flex-col justify-between items-center h-2/5">
+            <h1 class="text-white font-sans font-extrabold text-7xl">Welcome to 9ja Homes</h1>
+            <p class="text-white text-xl">We sell furniture for the modern home</p>
+        </div>
+        
+        <div class="mb-10">
+            <a href="{% url 'shop' %}">
+                <button class="bg-white text-purple-600 h-14 w-52 rounded-xl font-bold hover:bg-gray-500 hover:text-white">Start shopping</button>
+            </a>               
+        </div>
+    </header>
+
+
+    
+    <div class="max-w-6xl mx-auto text-sm  py-2 px-6 xl:px-0">
+        <div class="products flex items-center flex-wrap">
+
+            {% for product in products %}
+                {% include 'product/partials/product_list_items.html' %}
+            {% endfor %}
+        </div>
+    </div>
+
+{% endblock %}

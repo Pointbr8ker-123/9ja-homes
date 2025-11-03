@@ -1,0 +1,39 @@
+<div class="product mb-6 flex pr-6" id="cart-item-{{ item.product.id }}"> 
+
+    <a href="" class="w-1/4">
+        <img src="{{ item.product.get_thumbnail }}" alt="" class="rounded-xl w-full h-full object-cover transform transition-transform duration-500 hover:scale-110 hover:shadow-lg">
+    </a>
+
+    <div class="w-3/4 pl-6">
+
+        <div class="flex justify-between">
+            <a href="" class="text-base">{{ item.product.name }}</a>
+
+            <span class="mb-6 pt-1 text-gray-400">${{ item.total_price }}</span>
+        </div>
+
+        <hr>
+
+        <div class="quantity mt-6 flex items-center space-x-4">
+            <a
+                class="py-[10px] px-[18px] bg-gray-200 font-extrabold rounded-full hover:cursor-pointer hover:shadow-md"
+                hx-get="{% url 'update_cart' item.product.id 'decrement' %}"
+                hx-target="#cart-item-{{ item.product.id }}"
+                hx-swap="outerHTML"
+            >
+                -
+            </a>
+            <span>{{ item.quantity }}</span>
+            <a
+                class="py-[10px] px-[16px] bg-gray-200 font-bold rounded-full hover:cursor-pointer hover:shadow-md"
+                hx-get="{% url 'update_cart' item.product.id 'increment' %}"
+                hx-target="#cart-item-{{ item.product.id }}"
+                hx-swap="outerHTML"
+            >
+                +
+            </a>
+        </div>
+
+    </div>
+
+</div>
